@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Evolução dos Computadores</title>
+    <style>
+        /* RESET E VARIÁVEIS DE CORES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-principal: #0d0d0d;
+            --bg-card: #1a1a1a;
+            --laranja-destaque: #ff6600;
+            --laranja-hover: #e65c00;
+            --texto-claro: #f4f4f4;
+            --texto-secundario: #a6a6a6;
+        }
+
+        body {
+            background-color: var(--bg-principal);
+            color: var(--texto-claro);
+            line-height: 1.6;
+        }
+
+        /* NAVEGAÇÃO */
+        header {
+            background-color: #000;
+            border-bottom: 3px solid var(--laranja-destaque);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--texto-claro);
+        }
+
+        .logo span {
+            color: var(--laranja-destaque);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--laranja-destaque);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: linear-gradient(180deg, rgba(255, 102, 0, 0.1) 0%, rgba(13, 13, 13, 1) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--texto-claro);
+        }
+
+        .hero h1 span {
+            color: var(--laranja-destaque);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--texto-secundario);
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* LINHA DO TEMPO / GRID */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--laranja-destaque);
+            margin: 0.5rem auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* CARTÕES */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--laranja-destaque);
+            box-shadow: 0 10px 20px rgba(255, 102, 0, 0.15);
+        }
+
+        .card-img-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.05);
+        }
+
+        .badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background-color: var(--laranja-destaque);
+            color: #000;
+            font-weight: bold;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-content h3 {
+            color: var(--laranja-destaque);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card-content p {
+            color: var(--texto-secundario);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        /* GALERIA DE DESTAQUES */
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 180px;
+            border: 1px solid #333;
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .galeria-legend {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--texto-claro);
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--laranja-destaque);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #000;
+            border-top: 1px solid #222;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--texto-secundario);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--laranja-destaque);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Tech<span>Evolução</span></div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#historia">Linha do Tempo</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>A Evolução dos <span>Computadores</span></h1>
+        <p>Uma jornada visual desde as primeiras ferramentas manuais de cálculo até a era da inteligência artificial e computação quântica.</p>
+    </section>
+
+    <main class="container" id="historia">
+        <h2 class="section-title">Grandes Eras da Computação</h2>
+        
+        <div class="timeline-grid">
+            
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">Pré-Século XX</span>
+                    <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&w=800&q=80" alt="Ábaco clássico para cálculo manual">
+                </div>
+                <div class="card-content">
+                    <h3>1. Os Primórdios e o Ábaco</h3>
+                    <p>Antes do silicone e da eletricidade, o ser humano utilizava dispositivos mecânicos para contar. O ábaco e, posteriormente, a Máquina Analítica de Charles Babbage lançaram as bases da lógica computacional.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">1940 - 1956</span>
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Válvulas e circuitos da primeira geração">
+                </div>
+                <div class="card-content">
+                    <h3>2. A Era das Válvulas (ENIAC)</h3>
+                    <p>A primeira geração de computadores utilizava válvulas eletrônicas. Eram gigantescos, ocupavam salas inteiras e consumiam muita energia. O famoso ENIAC é o maior representante dessa fase.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">1956 - 1970</span>
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80" alt="Placa de circuito impresso com transistores">
+                </div>
+                <div class="card-content">
+                    <h3>3. Transistores e Chips</h3>
+                    <p>A invenção do transistor e dos circuitos integrados (chips) substituiu as válvulas. Os computadores tornaram-se consideravelmente menores, mais rápidos, mais confiáveis e acessíveis para empresas.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">1971 - 1990</span>
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Microprocessador e tecnologia dos anos 80">
+                </div>
+                <div class="card-content">
+                    <h3>4. Microprocessadores e o PC</h3>
+                    <p>Com a chegada do microprocessador, nasceu o Computador Pessoal (PC). Marcas como Apple, IBM e Microsoft popularizaram a tecnologia nas residências e escritórios de todo o mundo.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">1990 - 2010</span>
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80" alt="Notebook moderno representando a era da internet">
+                </div>
+                <div class="card-content">
+                    <h3>5. Notebooks e a Web</h3>
+                    <p>A expansão da World Wide Web e a miniaturização dos componentes permitiram a criação de laptops potentes e finos, conectando o mundo inteiro em tempo real.</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-img-container">
+                    <span class="badge">Presente e Futuro</span>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" alt="Representação conceitual de Inteligência Artificial e Computação Quântica">
+                </div>
+                <div class="card-content">
+                    <h3>6. IA e Computação Quântica</h3>
+                    <p>Hoje vivemos na era dos supercomputadores de bolso (smartphones), processamento em nuvem, inteligência artificial generativa e os primeiros passos em direção à física quântica na computação.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <section class="container" id="galeria">
+        <h2 class="section-title">Galeria de Hardware</h2>
+        
+        <div class="galeria">
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=500&q=80" alt="Servidores de Redes">
+                <div class="galeria-legend">Servidores em Nuvem</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=500&q=80" alt="Processador AMD Ryzen em detalhes">
+                <div class="galeria-legend">Processadores Modernos</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=500&q=80" alt="Placa Mãe e Componentes">
+                <div class="galeria-legend">Placas-Mãe Complexas</div>
+            </div>
+            <div class="galeria-item">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=500&q=80" alt="Smartphone moderno na mão">
+                <div class="galeria-legend">Computadores de Bolso</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Desenvolvido para fins de aprendizado sobre a <span>História da Tecnologia</span>.</p>
+    </footer>
+
+</body>
+</html>
